@@ -116,27 +116,29 @@ export function AuthScreen({
         </div>
       </main>
 
-      <footer className="relative z-10 bg-white px-6 py-2 text-sm text-brand-navy">
-        <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-1">
-          <span className="flex flex-wrap items-center gap-x-5 gap-y-1">
-            {brand.promises.map(({ icon: Icon, label }) => (
-              <span key={label} className="flex items-center gap-1.5 font-semibold">
-                <Icon className="size-4 text-primary" />
-                {label}
-              </span>
-            ))}
-          </span>
-          <span className="flex items-center gap-3 text-brand-navy/70">
-            Version 1.0.0 <span className="text-brand-navy/30">|</span> © {new Date().getFullYear()} Olivine Global
-            Systems. All rights reserved.
-          </span>
-        </div>
-        {/* The licence the deployment runs under, named in full */}
-        <div className="mt-1 flex flex-wrap items-center justify-center gap-x-2 gap-y-0.5 border-t border-brand-navy/10 pt-1 text-center text-[0.7rem] text-brand-navy/70">
+      {/* One row: the promises, the licence the deployment runs under, the notice */}
+      <footer className="relative z-10 flex flex-wrap items-center justify-between gap-x-6 gap-y-1 bg-white px-6 py-2.5 text-sm text-brand-navy">
+        <span className="flex flex-wrap items-center gap-x-5 gap-y-1">
+          {brand.promises.map(({ icon: Icon, label }) => (
+            <span key={label} className="flex items-center gap-1.5 font-semibold">
+              <Icon className="size-4 text-primary" />
+              {label}
+            </span>
+          ))}
+        </span>
+        {/*
+         * One row needs 1472px to hold all three. Under that the licence takes
+         * its own centred line rather than letting the copyright wrap under the
+         * promises, which leaves the row looking lopsided.
+         */}
+        <span className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-[0.7rem] text-brand-navy/70 max-[1500px]:order-last max-[1500px]:basis-full max-[1500px]:justify-center max-[1500px]:text-center">
           <span className="font-semibold text-brand-navy/85">{brand.licensee.name}</span>
           <span className="text-brand-navy/25 max-sm:hidden">|</span>
           <span>{brand.licensee.role}</span>
-        </div>
+        </span>
+        <span className="text-brand-navy/70">
+          © {new Date().getFullYear()} Olivine Global Systems. All rights reserved.
+        </span>
       </footer>
     </div>
   )
