@@ -3,7 +3,7 @@ import { cn } from "cn"
 
 import { Button } from "@/components/ui/button"
 import { OlivineLogo } from "@/components/layout/olivine-logo"
-import { LegalEaglesSeal, SyamantakaLogo } from "@/components/common/partner-marks"
+import { LegalEaglesSeal } from "@/components/common/partner-marks"
 import { brand } from "@/config/brand"
 import { SystemName } from "@/components/common/system-name"
 import { Wordmark } from "@/components/common/wordmark"
@@ -68,22 +68,25 @@ export function AuthScreen({
       </div>
 
       {/*
-       * Olivine's mark alone. The licensee's stands on its own at the head of
-       * the story panel rather than sharing this card - it is a separate
-       * company, and a shared card reads as one organisation.
+       * Olivine's mark and the counsel seal. The licensee's stands on its own
+       * at the head of the story panel rather than sharing this card - it is a
+       * separate company, and a shared card reads as one organisation.
        */}
       <header className="relative flex items-center justify-between gap-3 px-6 py-2.5 lg:px-10">
         <Rise>
           <OlivineLogo className="h-14 w-auto rounded-lg bg-[#f7f4ee] px-3 py-1.5 shadow-lg" />
         </Rise>
         <Rise delay={80}>
-          <Button
-            variant="outline"
-            className="border-slate-200 bg-white text-brand-navy hover:bg-slate-50"
-            aria-label="Change language"
-          >
-            <Globe /> English <ChevronDown />
-          </Button>
+          <div className="flex items-center gap-3">
+            <LegalEaglesSeal className="size-14 rounded-full bg-[#f7f4ee] p-1 shadow-lg" />
+            <Button
+              variant="outline"
+              className="border-slate-200 bg-white text-brand-navy hover:bg-slate-50"
+              aria-label="Change language"
+            >
+              <Globe /> English <ChevronDown />
+            </Button>
+          </div>
         </Rise>
       </header>
 
@@ -115,16 +118,11 @@ export function AuthScreen({
           ))}
         </span>
         {/*
-         * One row needs 1509px to hold all three. Under that the licence takes
+         * One row needs 1472px to hold all three. Under that the licence takes
          * its own centred line rather than letting the copyright wrap under the
          * promises, which leaves the row looking lopsided.
          */}
-        <span className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-[0.7rem] text-brand-navy/70 max-[1520px]:order-last max-[1520px]:basis-full max-[1520px]:justify-center max-[1520px]:text-center">
-          <LegalEaglesSeal className="size-7 rounded-full bg-[#f7f4ee] p-px" />
-          {/* The licensee's mark is on the story panel, which portrait hides - so
-              the foot carries it there and only there, leaving the landscape row
-              its width. */}
-          <SyamantakaLogo className="h-4 lg:hidden" />
+        <span className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-[0.7rem] text-brand-navy/70 max-[1500px]:order-last max-[1500px]:basis-full max-[1500px]:justify-center max-[1500px]:text-center">
           <span className="font-semibold text-brand-navy/85">{brand.licensee.name}</span>
           <span className="text-brand-navy/25 max-sm:hidden">|</span>
           <span>{brand.licensee.role}</span>
