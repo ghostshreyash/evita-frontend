@@ -5,8 +5,6 @@ import { cn } from "cn"
 import { Avatar, AvatarFallback } from "@/components/ui/avatar"
 import { Button } from "@/components/ui/button"
 import { OlivineEmblem } from "@/components/layout/olivine-logo"
-import { LegalEaglesSeal, SyamantakaLogo } from "@/components/common/partner-marks"
-import { brand } from "@/config/brand"
 import { SystemName } from "@/components/common/system-name"
 import { Wordmark } from "@/components/common/wordmark"
 import { useOnline } from "@/hooks/use-media"
@@ -69,21 +67,6 @@ export function AppBar({ onMenu }: { onMenu: () => void }) {
           <SystemName className="mt-0.5 text-[0.6rem] text-muted-foreground max-xl:hidden" />
         </span>
       </NavLink>
-
-      {/*
-        * The licensee's mark and the seal, beside Olivine's own as they are on
-        * the sign-in screen. They take the bar's spare width and give it back
-        * the moment the controls need it - below 1280px there is none to spare,
-        * and the sync state and the safety button come first.
-        */}
-      <span className="ml-3 flex shrink-0 items-center gap-2 rounded-lg bg-[#f7f4ee] px-2 py-1 max-xl:hidden">
-        <SyamantakaLogo className="h-5" />
-        <span aria-hidden className="h-5 w-px bg-brand-navy/15" />
-        <span className="w-30 text-[0.55rem] leading-[1.3] font-semibold tracking-tight text-brand-navy/70">
-          {brand.licensee.role}
-        </span>
-      </span>
-      <LegalEaglesSeal className="size-11 shrink-0 rounded-full bg-[#f7f4ee] p-0.5 max-xl:hidden" />
 
       {/*
         * Whether what was recorded has reached OCC. On a plant floor the signal
