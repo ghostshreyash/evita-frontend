@@ -32,12 +32,30 @@ export const brand = {
     { icon: BarChart3, label: "Ensure reliability", detail: "Every reading feeds the enterprise's health" },
     { icon: Leaf, label: "Enable a greener future", detail: "Safer work and more sustainable operations" },
   ] satisfies { icon: LucideIcon; label: string; detail: string }[],
-  /** Short promises along the foot of the sign-in screen */
+  /**
+   * Short promises along the foot of the sign-in screen. The tone is carried
+   * here rather than guessed from the label: the greener promise takes the
+   * app's `healthy` green, the same one the AI in the wordmark is set in.
+   */
   promises: [
-    { icon: ShieldCheck, label: "Work Safely" },
-    { icon: Wrench, label: "Keep Assets Reliable" },
-    { icon: Leaf, label: "Support a Greener Tomorrow" },
-  ] satisfies { icon: LucideIcon; label: string }[],
+    { icon: ShieldCheck, label: "Work Safely", tone: "primary" },
+    { icon: Wrench, label: "Keep Assets Reliable", tone: "primary" },
+    { icon: Leaf, label: "Support a Greener Tomorrow", tone: "healthy" },
+  ] satisfies { icon: LucideIcon; label: string; tone: "primary" | "healthy" }[],
+  /**
+   * Credited on the sign-in screen: Syamantaka holds the master coordination
+   * licence for the Pan India digital hub, so its mark sits under Olivine's own
+   * and its name is given in full along the foot.
+   */
+  licensee: {
+    name: "M/S SYAMANTAKA TECHNOLOGIES PRIVATE LIMITED",
+    role: "Pan India Digital Hub Master Coordination Licensee",
+  },
+  /** The firm retained behind the licence; its seal is carried top right. */
+  counsel: {
+    name: "Legal Eagles",
+    detail: "Multi-Specialty Transnational Corporate Law Firm",
+  },
   /** Bundled photograph behind the sign-in screen */
   photo: "/brand/evita-login.jpg",
   /**

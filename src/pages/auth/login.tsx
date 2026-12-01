@@ -132,7 +132,7 @@ export function LoginPage() {
             />
           </div>
 
-          <div className="mt-4 flex items-center justify-between text-base">
+          <div className="mt-3.5 flex items-center justify-between text-[0.95rem]">
             {/* The whole label is the hit area, not just the 20px box */}
             <Label htmlFor="remember" className="-my-2 flex min-h-11 cursor-pointer items-center gap-3 font-normal">
               <Checkbox
@@ -151,14 +151,14 @@ export function LoginPage() {
             </Link>
           </div>
 
-          <AuthSubmit busy={form.formState.isSubmitting} className="mt-5">
+          <AuthSubmit busy={form.formState.isSubmitting} className="mt-4">
             {form.formState.isSubmitting ? <Spinner /> : null}
             {login.submitLabel}
             {form.formState.isSubmitting ? null : <ArrowRight />}
           </AuthSubmit>
 
-          <div className="mt-5 flex items-start gap-2.5 rounded-lg bg-info-soft px-3 py-3 text-sm text-info-soft-foreground">
-            <ShieldAlert className="mt-0.5 size-5 shrink-0" />
+          <div className="mt-4 flex items-start gap-2.5 rounded-lg bg-info-soft px-3 py-2.5 text-[0.8rem] leading-snug text-info-soft-foreground">
+            <ShieldAlert className="mt-px size-4 shrink-0" />
             <span>
               <span className="block font-semibold">{login.notice.title}</span>
               {login.notice.body}

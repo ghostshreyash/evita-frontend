@@ -2,6 +2,7 @@ import { useState } from "react"
 import { Outlet } from "react-router"
 
 import { AppBar } from "@/components/layout/app-bar"
+import { AppFooter } from "@/components/layout/app-footer"
 import { AppRail, AppSidebar } from "@/components/layout/app-sidebar"
 import { Panels } from "@/components/evita/panels"
 import { HelpBot } from "@/components/evita/help-bot"
@@ -29,9 +30,10 @@ export function AppLayout() {
 
       <div className="flex min-w-0 flex-1 flex-col">
         <AppBar onMenu={() => setMenu(true)} />
-        <main className="mx-auto w-full max-w-[112rem] flex-1 px-3 pt-4 pb-10 sm:px-4">
+        <main className="mx-auto w-full max-w-[112rem] flex-1 px-3 pt-4 pb-8 sm:px-4">
           <Outlet />
         </main>
+        <AppFooter />
       </div>
 
       <HelpBot />
