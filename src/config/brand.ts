@@ -49,7 +49,7 @@ export const brand = {
    */
   licensee: {
     name: "M/S SYAMANTAKA TECHNOLOGIES PRIVATE LIMITED",
-    role: "Pan India Digital Hub Master Coordination Licensee",
+    role: "Pan India Digital Hub Master Licensee Coordinator",
   },
   /** The firm retained behind the licence; its seal is carried top right. */
   counsel: {

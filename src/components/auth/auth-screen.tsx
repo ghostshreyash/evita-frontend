@@ -3,7 +3,7 @@ import { cn } from "cn"
 
 import { Button } from "@/components/ui/button"
 import { OlivineLogo } from "@/components/layout/olivine-logo"
-import { LegalEaglesSeal, SyamantakaLogo } from "@/components/common/partner-marks"
+import { LegalEaglesSeal } from "@/components/common/partner-marks"
 import { brand } from "@/config/brand"
 import { SystemName } from "@/components/common/system-name"
 import { Wordmark } from "@/components/common/wordmark"
@@ -67,23 +67,14 @@ export function AuthScreen({
         <div className="absolute inset-y-0 left-0 w-[36%] bg-[#0b3768]/60 [clip-path:polygon(0_0,100%_9%,100%_28%,0_14%)] max-lg:hidden" />
       </div>
 
+      {/*
+       * Olivine's mark and the counsel seal. The licensee's stands on its own
+       * at the head of the story panel rather than sharing this card - it is a
+       * separate company, and a shared card reads as one organisation.
+       */}
       <header className="relative flex items-center justify-between gap-3 px-6 py-2.5 lg:px-10">
-        {/*
-         * Olivine's mark and the licensee's read as one lockup rather than two
-         * stacked cards: stacking them cost 90px of a laptop's height and
-         * pushed the card off the bottom of the screen.
-         */}
         <Rise>
-          <div className="flex items-center gap-3 rounded-xl bg-[#f7f4ee] px-3 py-2 shadow-lg">
-            <OlivineLogo className="h-10 w-auto" />
-            <span aria-hidden className="h-9 w-px bg-brand-navy/15" />
-            <span className="flex flex-col items-start gap-0.5">
-              <SyamantakaLogo className="h-6" />
-              <span className="text-[0.6rem] leading-none font-semibold tracking-tight text-brand-navy/70">
-                {brand.licensee.role}
-              </span>
-            </span>
-          </div>
+          <OlivineLogo className="h-14 w-auto rounded-lg bg-[#f7f4ee] px-3 py-1.5 shadow-lg" />
         </Rise>
         <Rise delay={80}>
           <div className="flex items-center gap-3">

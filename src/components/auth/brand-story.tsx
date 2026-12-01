@@ -1,6 +1,7 @@
 import { Leaf } from "lucide-react"
 
 import { Rise } from "@/components/auth/auth-screen"
+import { SyamantakaLogo } from "@/components/common/partner-marks"
 import { SystemName } from "@/components/common/system-name"
 import { Wordmark } from "@/components/common/wordmark"
 import { brand } from "@/config/brand"
@@ -13,8 +14,19 @@ import { brand } from "@/config/brand"
 export function BrandStory() {
   return (
     <div className="max-w-xl">
+      {/* The licensee, standing on its own above the wordmark */}
+      <Rise delay={40}>
+        <span className="inline-flex items-center gap-2.5 rounded-lg bg-[#f7f4ee] px-3 py-1.5 shadow-lg">
+          <SyamantakaLogo className="h-7" />
+          <span aria-hidden className="h-7 w-px bg-brand-navy/15" />
+          <span className="text-[0.62rem] leading-none font-semibold tracking-tight text-brand-navy/75">
+            {brand.licensee.role}
+          </span>
+        </span>
+      </Rise>
+
       <Rise delay={60}>
-        <h2 className="mt-3 text-6xl font-black tracking-tight text-white">
+        <h2 className="mt-5 text-6xl font-black tracking-tight text-white">
           <Wordmark tmClassName="ml-1 text-base font-semibold text-white/60" />
         </h2>
         <SystemName className="mt-1.5 max-w-md text-sm text-white/90" />
