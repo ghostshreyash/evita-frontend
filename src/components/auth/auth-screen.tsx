@@ -3,6 +3,7 @@ import { cn } from "cn"
 
 import { Button } from "@/components/ui/button"
 import { OlivineLogo } from "@/components/layout/olivine-logo"
+import { LegalEaglesSeal, SyamantakaLogo } from "@/components/common/partner-marks"
 import { brand } from "@/config/brand"
 import { SystemName } from "@/components/common/system-name"
 import { Wordmark } from "@/components/common/wordmark"
@@ -66,18 +67,32 @@ export function AuthScreen({
         <div className="absolute inset-y-0 left-0 w-[36%] bg-[#0b3768]/60 [clip-path:polygon(0_0,100%_9%,100%_28%,0_14%)] max-lg:hidden" />
       </div>
 
-      <header className="relative flex items-center justify-between gap-3 px-6 py-4 lg:px-10">
-        <Rise>
-          <OlivineLogo className="h-14 w-auto rounded-lg bg-[#f7f4ee] px-3 py-1.5 shadow-lg" />
-        </Rise>
+      <header className="relative flex items-start justify-between gap-3 px-6 py-4 lg:px-10">
+        {/* Olivine's own mark, with the licensee's under it */}
+        <div className="flex flex-col items-start gap-2">
+          <Rise>
+            <OlivineLogo className="h-14 w-auto rounded-lg bg-[#f7f4ee] px-3 py-1.5 shadow-lg" />
+          </Rise>
+          <Rise delay={40}>
+            <span className="flex w-[13.5rem] flex-col items-center gap-1 rounded-lg bg-[#f7f4ee] px-3 py-2 shadow-lg">
+              <SyamantakaLogo className="h-9" />
+              <span className="text-center text-[0.62rem] leading-[1.25] font-semibold tracking-tight text-brand-navy/75">
+                {brand.licensee.role}
+              </span>
+            </span>
+          </Rise>
+        </div>
         <Rise delay={80}>
-          <Button
-            variant="outline"
-            className="border-slate-200 bg-white text-brand-navy hover:bg-slate-50"
-            aria-label="Change language"
-          >
-            <Globe /> English <ChevronDown />
-          </Button>
+          <div className="flex items-center gap-3">
+            <LegalEaglesSeal className="size-18 rounded-full bg-[#f7f4ee] p-1 shadow-lg" />
+            <Button
+              variant="outline"
+              className="border-slate-200 bg-white text-brand-navy hover:bg-slate-50"
+              aria-label="Change language"
+            >
+              <Globe /> English <ChevronDown />
+            </Button>
+          </div>
         </Rise>
       </header>
 
@@ -98,19 +113,27 @@ export function AuthScreen({
         </div>
       </main>
 
-      <footer className="relative z-10 flex flex-wrap items-center justify-between gap-x-6 gap-y-2 bg-white px-6 py-3 text-sm text-brand-navy">
-        <span className="flex flex-wrap items-center gap-x-5 gap-y-1">
-          {brand.promises.map(({ icon: Icon, label }) => (
-            <span key={label} className="flex items-center gap-1.5 font-semibold">
-              <Icon className="size-4 text-primary" />
-              {label}
-            </span>
-          ))}
-        </span>
-        <span className="flex items-center gap-3 text-brand-navy/70">
-          Version 1.0.0 <span className="text-brand-navy/30">|</span> © {new Date().getFullYear()} Olivine Global
-          Systems. All rights reserved.
-        </span>
+      <footer className="relative z-10 bg-white px-6 py-3 text-sm text-brand-navy">
+        <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-2">
+          <span className="flex flex-wrap items-center gap-x-5 gap-y-1">
+            {brand.promises.map(({ icon: Icon, label }) => (
+              <span key={label} className="flex items-center gap-1.5 font-semibold">
+                <Icon className="size-4 text-primary" />
+                {label}
+              </span>
+            ))}
+          </span>
+          <span className="flex items-center gap-3 text-brand-navy/70">
+            Version 1.0.0 <span className="text-brand-navy/30">|</span> © {new Date().getFullYear()} Olivine Global
+            Systems. All rights reserved.
+          </span>
+        </div>
+        {/* The licence the deployment runs under, named in full */}
+        <div className="mt-2.5 flex flex-wrap items-center justify-center gap-x-2 gap-y-0.5 border-t border-brand-navy/10 pt-2.5 text-center text-xs text-brand-navy/70">
+          <span className="font-semibold text-brand-navy/85">{brand.licensee.name}</span>
+          <span className="text-brand-navy/25 max-sm:hidden">|</span>
+          <span>{brand.licensee.role}</span>
+        </div>
       </footer>
     </div>
   )

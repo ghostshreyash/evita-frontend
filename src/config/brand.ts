@@ -38,6 +38,20 @@ export const brand = {
     { icon: Wrench, label: "Keep Assets Reliable" },
     { icon: Leaf, label: "Support a Greener Tomorrow" },
   ] satisfies { icon: LucideIcon; label: string }[],
+  /**
+   * Credited on the sign-in screen: Syamantaka holds the master coordination
+   * licence for the Pan India digital hub, so its mark sits under Olivine's own
+   * and its name is given in full along the foot.
+   */
+  licensee: {
+    name: "M/S SYAMANTAKA TECHNOLOGIES PRIVATE LIMITED",
+    role: "Pan India Digital Hub Master Coordination Licensee",
+  },
+  /** The firm retained behind the licence; its seal is carried top right. */
+  counsel: {
+    name: "Legal Eagles",
+    detail: "Multi-Specialty Transnational Corporate Law Firm",
+  },
   /** Bundled photograph behind the sign-in screen */
   photo: "/brand/evita-login.jpg",
   /**
