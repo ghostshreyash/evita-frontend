@@ -6,6 +6,7 @@ import { Avatar, AvatarFallback } from "@/components/ui/avatar"
 import { Button } from "@/components/ui/button"
 import { OlivineEmblem } from "@/components/layout/olivine-logo"
 import { LegalEaglesSeal, SyamantakaLogo } from "@/components/common/partner-marks"
+import { brand } from "@/config/brand"
 import { SystemName } from "@/components/common/system-name"
 import { Wordmark } from "@/components/common/wordmark"
 import { useOnline } from "@/hooks/use-media"
@@ -78,10 +79,8 @@ export function AppBar({ onMenu }: { onMenu: () => void }) {
       <span className="ml-3 flex shrink-0 items-center gap-2 rounded-lg bg-[#f7f4ee] px-2 py-1 max-xl:hidden">
         <SyamantakaLogo className="h-5" />
         <span aria-hidden className="h-5 w-px bg-brand-navy/15" />
-        <span className="text-[0.55rem] leading-none font-semibold tracking-tight text-brand-navy/70">
-          Pan India Digital Hub
-          <br />
-          Master Coordination Licensee
+        <span className="w-30 text-[0.55rem] leading-[1.3] font-semibold tracking-tight text-brand-navy/70">
+          {brand.licensee.role}
         </span>
       </span>
       <LegalEaglesSeal className="size-11 shrink-0 rounded-full bg-[#f7f4ee] p-0.5 max-xl:hidden" />
