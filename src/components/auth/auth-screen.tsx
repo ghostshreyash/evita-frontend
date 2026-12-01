@@ -119,9 +119,9 @@ export function AuthScreen({
       {/* One row: the promises, the licence the deployment runs under, the notice */}
       <footer className="relative z-10 flex flex-wrap items-center justify-between gap-x-6 gap-y-1 bg-white px-6 py-2.5 text-sm text-brand-navy">
         <span className="flex flex-wrap items-center gap-x-5 gap-y-1">
-          {brand.promises.map(({ icon: Icon, label }) => (
+          {brand.promises.map(({ icon: Icon, label, tone }) => (
             <span key={label} className="flex items-center gap-1.5 font-semibold">
-              <Icon className="size-4 text-primary" />
+              <Icon className={cn("size-4", tone === "healthy" ? "text-healthy" : "text-primary")} />
               {label}
             </span>
           ))}
@@ -136,7 +136,7 @@ export function AuthScreen({
           <span className="text-brand-navy/25 max-sm:hidden">|</span>
           <span>{brand.licensee.role}</span>
         </span>
-        <span className="text-brand-navy/70">
+        <span className="font-semibold text-brand-navy">
           © {new Date().getFullYear()} Olivine Global Systems. All rights reserved.
         </span>
       </footer>
