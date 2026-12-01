@@ -1,5 +1,5 @@
 import { brand } from "@/config/brand"
-import { LegalEaglesSeal, SyamantakaLogo } from "@/components/common/partner-marks"
+import { SyamantakaLogo } from "@/components/common/partner-marks"
 
 /**
  * The licence the deployment runs under, carried on every screen behind the
@@ -13,9 +13,11 @@ import { LegalEaglesSeal, SyamantakaLogo } from "@/components/common/partner-mar
  * The right-hand padding clears the help assistant, which is docked in that
  * corner on every screen and would otherwise sit on top of the notice.
  *
- * Both marks keep the cream backing they have on the sign-in screen: it is
- * what they were drawn on, and it holds them legible wherever the surface
- * behind them goes.
+ * The counsel seal is not repeated here - it is carried on the top bar, which
+ * is on screen whatever the page is doing.
+ *
+ * The mark keeps the cream backing it has on the sign-in screen: it is what it
+ * was drawn on, and it holds it legible wherever the surface behind it goes.
  */
 export function AppFooter() {
   return (
@@ -29,11 +31,8 @@ export function AppFooter() {
         </span>
       </span>
 
-      <span className="flex items-center gap-3">
-        <span className="text-xs font-semibold text-foreground">
-          © {new Date().getFullYear()} Olivine Global Systems. All rights reserved.
-        </span>
-        <LegalEaglesSeal className="size-11 rounded-full bg-[#f7f4ee] p-0.5" />
+      <span className="text-xs font-semibold text-foreground">
+        © {new Date().getFullYear()} Olivine Global Systems. All rights reserved.
       </span>
     </footer>
   )
